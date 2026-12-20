@@ -21,8 +21,8 @@ function resolveOutputDir(): string {
 }
 
 function validateEntry(text: string): void {
-  if (text.trim().length === 0) {
-    throw new Error("entry text must not be empty or only white space");
+  if (text.trim().length === 0 || text !== text.trim()) {
+    throw new Error("entry text must not be empty, padded, or only white space");
   }
   if (text.includes("\n") || text.includes("\r")) {
     throw new Error("entry text must be a single line");
